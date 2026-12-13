@@ -8,8 +8,8 @@ https://joeywilkes12.github.io/personal-website-router/
 
 Change only `redirect_url` at the top of `index.html`. GitHub Pages renders the
 JavaScript redirect, HTML refresh, fallback link, canonical link, and metadata
-from that one setting. The router is served by GitHub Pages; pointing it at a
-Replit URL does not republish the Replit application.
+from that one setting. GitHub Pages publishes the router independently of the
+production website on Vercel.
 
 ## 1. Choose where to work
 
@@ -81,10 +81,11 @@ Codex for cleanup. See [official worktree guidance](https://developers.openai.co
 
 ## 2. Change the destination
 
-Edit `index.html` in your chosen checkout. For the Production website on Replit (app Joey Wilkes Home Production), set:
+Edit `index.html` in your chosen checkout. The production website on Vercel uses
+this setting:
 
 ```yaml
-redirect_url: "https://joey-wilkes.replit.app/"
+redirect_url: "https://joey-wilkes-home.vercel.app/"
 ```
 
 Keep an absolute HTTPS URL in double quotes. The QR PNG does not change.
@@ -96,12 +97,13 @@ git diff -- index.html
 
 ## 3. Check before committing
 
-Check the external destination through its HTTP redirect chain:
+Check the new destination through its HTTP redirect chain. Replace the example
+URL with the value of `redirect_url` if it differs.
 
 ```sh
 curl --fail --show-error --location --output /dev/null \
   --write-out 'HTTP %{http_code}: %{url_effective}\n' \
-  https://joey-wilkes.replit.app/
+  https://joey-wilkes-home.vercel.app/
 ```
 
 Then render a local preview and run the existing automated checks. A raw
